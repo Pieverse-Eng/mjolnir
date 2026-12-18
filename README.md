@@ -150,10 +150,6 @@ Wherever the hammer appears, something is sealed, and it opens only for the one 
   <img width="100%" alt="Star history of Pieverse-Eng/mjolnir" src="https://api.star-history.com/svg?repos=Pieverse-Eng/mjolnir&type=Date">
 </picture>
 
-<a href="https://github.com/Pieverse-Eng/mjolnir/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Pieverse-Eng/mjolnir" alt="Contributors">
-</a>
-
 <br/><br/>
 
 <a href="#readme-top"><img src="assets/readme/footer.svg" alt="Forged by Pieverse: confidential agents for Agent Launchpad. Back to top" width="100%"></a>
