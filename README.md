@@ -7,7 +7,6 @@
 <p align="center">
 <a href="https://four.meme"><img src="assets/readme/btn-launchpad.svg" alt="Agent Launchpad" height="46"></a>&nbsp;
 <a href="https://www.pieverse.io"><img src="assets/readme/btn-website.svg" alt="Website" height="46"></a>&nbsp;
-<a href="https://docs.pieverse.io"><img src="assets/readme/btn-docs.svg" alt="Docs" height="46"></a>&nbsp;
 <a href="https://x.com/pieverse_io"><img src="assets/readme/btn-x.svg" alt="Follow @pieverse_io on X" height="46"></a>&nbsp;
 <a href="https://t.me/pieversechat"><img src="assets/readme/btn-telegram.svg" alt="Telegram" height="46"></a>
 </p>
@@ -47,13 +46,10 @@
 
 [![][x-shield-badge]][x-link]
 [![][telegram-shield-badge]][telegram-link]
-[![][docs-shield-badge]][docs-link]
 
 **Share Mjølnir** &nbsp;
 [![][share-x-shield]][share-x-link]
 [![][share-telegram-shield]][share-telegram-link]
-[![][share-reddit-shield]][share-reddit-link]
-[![][share-linkedin-shield]][share-linkedin-link]
 
 </div>
 
@@ -63,12 +59,6 @@
 
 <!-- LINK GROUP -->
 
-[docs-link]: https://docs.pieverse.io
-[docs-shield-badge]: https://img.shields.io/badge/docs-docs.pieverse.io-FFB932?labelColor=0F1025&logo=readthedocs&logoColor=FFB932&style=for-the-badge
-[share-linkedin-link]: https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2FPieverse-Eng%2Fmjolnir
-[share-linkedin-shield]: https://img.shields.io/badge/-share%20on%20linkedin-0F1025?labelColor=0F1025&logo=linkedin&logoColor=white&style=flat-square
-[share-reddit-link]: https://www.reddit.com/submit?title=Mj%C3%B8lnir%3A%20the%20confidential%20agent%20for%20Agent%20Launchpad&url=https%3A%2F%2Fgithub.com%2FPieverse-Eng%2Fmjolnir
-[share-reddit-shield]: https://img.shields.io/badge/-share%20on%20reddit-0F1025?labelColor=0F1025&logo=reddit&logoColor=white&style=flat-square
 [share-telegram-link]: https://t.me/share/url?text=Mj%C3%B8lnir%3A%20the%20confidential%20agent%20for%20Agent%20Launchpad&url=https%3A%2F%2Fgithub.com%2FPieverse-Eng%2Fmjolnir
 [share-telegram-shield]: https://img.shields.io/badge/-share%20on%20telegram-0F1025?labelColor=0F1025&logo=telegram&logoColor=white&style=flat-square
 [share-x-link]: https://x.com/intent/post?text=Mj%C3%B8lnir%3A%20the%20confidential%20agent%20for%20Agent%20Launchpad%20%E2%9A%A1&url=https%3A%2F%2Fgithub.com%2FPieverse-Eng%2Fmjolnir
