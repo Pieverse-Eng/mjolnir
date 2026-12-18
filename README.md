@@ -86,7 +86,9 @@ the holder who wrote it.
 <a name="features"></a>
 <img src="assets/readme/h-features.svg" alt="03 Features: forged to keep a secret" width="100%">
 
-<img src="assets/readme/features.svg" alt="Features: the whole agent in a TEE; public or private, per note; replies only you can open; a gate on every public word; no secret crosses holders; same treasury guarantees" width="100%">
+Wherever the hammer appears, something is sealed, and it opens only for the one it belongs to.
+
+<img src="assets/readme/features.svg" alt="Features: seal any note; the whole agent in a TEE; for your eyes only; no secret crosses holders; a gate on every public word; the treasury stays guarded" width="100%">
 
 <div align="right">
 
