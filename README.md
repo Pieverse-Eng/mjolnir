@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-<img src="assets/readme/badges.svg" alt="TEE · Intel TDX · BNB Smart Chain · Four.meme · Notes sealed in browser · Live on mainnet &amp; testnet" height="34">
+<img src="assets/readme/badges.svg" alt="Runs in an Intel TDX TEE · BNB Smart Chain · Four.meme · Holder notes sealed in the browser · Live on mainnet and testnet" width="100%">
 </p>
 
 <p align="center">
