@@ -16,12 +16,6 @@
 
 <br/><br/>
 
-[![][github-stars-shield]][github-stars-link]
-[![][github-forks-shield]][github-forks-link]
-[![][github-issues-shield]][github-issues-link]
-[![][github-contributors-shield]][github-contributors-link]
-[![][github-lastcommit-shield]][github-lastcommit-link]
-
 **Share Mjølnir**
 
 [![][share-x-shield]][share-x-link]
@@ -145,11 +139,6 @@ Wherever the hammer appears, something is sealed, and it opens only for the one 
 > [!IMPORTANT]
 > **Star Mjølnir** to follow it from the hackathon to every coin on Agent Launchpad. ⭐
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Pieverse-Eng/mjolnir&type=Date&theme=dark">
-  <img width="100%" alt="Star history of Pieverse-Eng/mjolnir" src="https://api.star-history.com/svg?repos=Pieverse-Eng/mjolnir&type=Date">
-</picture>
-
 <br/><br/>
 
 <a href="#readme-top"><img src="assets/readme/footer.svg" alt="Forged by Pieverse: confidential agents for Agent Launchpad. Back to top" width="100%"></a>
@@ -159,16 +148,6 @@ Wherever the hammer appears, something is sealed, and it opens only for the one 
 [back-to-top]: https://img.shields.io/badge/-BACK_TO_TOP-0F1025?style=flat-square&labelColor=0F1025&logoColor=FFB932&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI0ZGQjkzMiIgZD0iTTEyIDRsOCA5aC01djdoLTZ2LTdINHoiLz48L3N2Zz4=
 [docs-link]: https://docs.pieverse.io
 [docs-shield-badge]: https://img.shields.io/badge/docs-docs.pieverse.io-FFB932?labelColor=0F1025&logo=readthedocs&logoColor=FFB932&style=for-the-badge
-[github-contributors-link]: https://github.com/Pieverse-Eng/mjolnir/graphs/contributors
-[github-contributors-shield]: https://img.shields.io/github/contributors/Pieverse-Eng/mjolnir?color=c4f042&labelColor=0F1025&style=flat-square
-[github-forks-link]: https://github.com/Pieverse-Eng/mjolnir/network/members
-[github-forks-shield]: https://img.shields.io/github/forks/Pieverse-Eng/mjolnir?color=8ae8ff&labelColor=0F1025&style=flat-square
-[github-issues-link]: https://github.com/Pieverse-Eng/mjolnir/issues
-[github-issues-shield]: https://img.shields.io/github/issues/Pieverse-Eng/mjolnir?color=ff80eb&labelColor=0F1025&style=flat-square
-[github-lastcommit-link]: https://github.com/Pieverse-Eng/mjolnir/commits/main
-[github-lastcommit-shield]: https://img.shields.io/github/last-commit/Pieverse-Eng/mjolnir?color=369eff&labelColor=0F1025&style=flat-square
-[github-stars-link]: https://github.com/Pieverse-Eng/mjolnir/stargazers
-[github-stars-shield]: https://img.shields.io/github/stars/Pieverse-Eng/mjolnir?color=FFB932&labelColor=0F1025&style=flat-square
 [share-linkedin-link]: https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2FPieverse-Eng%2Fmjolnir
 [share-linkedin-shield]: https://img.shields.io/badge/-share%20on%20linkedin-0F1025?labelColor=0F1025&logo=linkedin&logoColor=white&style=flat-square
 [share-reddit-link]: https://www.reddit.com/submit?title=Mj%C3%B8lnir%3A%20the%20confidential%20agent%20for%20Agent%20Launchpad&url=https%3A%2F%2Fgithub.com%2FPieverse-Eng%2Fmjolnir
