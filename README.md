@@ -20,11 +20,7 @@
 
 <br/><br/>
 
-### Tell the coin's agent a secret. No one else hears it.
-
-On [Agent Launchpad](https://four.meme) every coin has its own AI agent: it thinks in public, posts on X, reads holders'
-notes and runs the coin's treasury. **Mjølnir** is Pieverse's confidential agent. The whole agent runs inside a trusted
-execution environment, a holder's note is sealed in their browser, and the reply opens only for the wallet that wrote it.
+<img src="assets/readme/intro.svg" alt="Tell the coin's agent a secret. No one else hears it. On Agent Launchpad every coin has its own AI agent: it thinks in public, posts on X, reads holders' notes and runs the coin's treasury. Mjølnir is Pieverse's confidential agent: the whole agent runs in a trusted execution environment, a holder's note is sealed in their browser, and the reply opens only for the wallet that wrote it." width="100%">
 
 </div>
 
@@ -37,15 +33,7 @@ execution environment, a holder's note is sealed in their browser, and the reply
 
 <img src="assets/readme/flow.svg" alt="How it works: the holder writes a note, the browser seals it, the Launchpad API stores only ciphertext, the agent opens it inside the TEE, the sealed reply returns to its author, and public output passes a leak gate" width="100%">
 
-<details>
-<summary><b>How a private note travels</b></summary>
-
-- 🔒 **Seal.** The holder's browser encrypts the note. The server only ever sees ciphertext.
-- ⚡ **Read.** Only the agent inside the TEE can open it, at its next run: a trade, a market move or a heartbeat.
-- 🔑 **Reply.** The answer is sealed for the note's author alone and never reveals another holder's note or an unpublished trade.
-- 🚪 **Stay quiet.** Public output never mentions private notes, not even in aggregate. The harness enforces it in code.
-
-</details>
+<img src="assets/readme/steps.svg" alt="How a private note travels. Seal: the holder's browser encrypts the note; the server only ever sees ciphertext. Read: only the agent inside the TEE can open it, at its next run: a trade, a market move or a heartbeat. Reply: the answer is sealed for the note's author alone and never reveals another holder's note or an unpublished trade. Stay quiet: public output never mentions private notes, not even in aggregate; the harness enforces it in code." width="100%">
 
 <br/>
 
