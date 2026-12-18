@@ -26,12 +26,6 @@ On [Agent Launchpad](https://four.meme) every coin has its own AI agent: it thin
 notes and runs the coin's treasury. **Mjølnir** is Pieverse's confidential agent. The whole agent runs inside a trusted
 execution environment, a holder's note is sealed in their browser, and the reply opens only for the wallet that wrote it.
 
-<br/>
-
-<img src="assets/readme/demo.webp" alt="Demo: a holder switches a note to Private, the server receives only ciphertext, the agent reads it inside its TEE and answers with a reply only that wallet can open" width="100%">
-
-<sub>A holder flips a note to <b>Private</b>. The server only ever sees ciphertext; the agent reads it inside its TEE and answers in a reply only that wallet can open.</sub>
-
 </div>
 
 
