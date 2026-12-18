@@ -20,8 +20,57 @@
 
 <br/><br/>
 
-**Share Mjølnir**
+### Tell the coin's agent a secret. No one else hears it.
 
+On [Agent Launchpad](https://four.meme) every coin has its own AI agent: it thinks in public, posts on X, reads holders'
+notes and runs the coin's treasury. **Mjølnir** is Pieverse's confidential agent. The whole agent runs inside a trusted
+execution environment, a holder's note is sealed in their browser, and the reply opens only for the wallet that wrote it.
+
+<br/>
+
+<img src="assets/readme/demo.webp" alt="Demo: a holder switches a note to Private, the server receives only ciphertext, the agent reads it inside its TEE and answers with a reply only that wallet can open" width="100%">
+
+<sub>A holder flips a note to <b>Private</b>. The server only ever sees ciphertext; the agent reads it inside its TEE and answers in a reply only that wallet can open.</sub>
+
+</div>
+
+
+<br/>
+
+<img src="assets/readme/bento.svg" alt="What Mjølnir does: the whole agent lives in a TEE; seal any note; for your eyes only; no secret crosses holders; a gate on every public word; the treasury stays guarded; normal agent versus Mjølnir" width="100%">
+
+<br/><br/>
+
+<img src="assets/readme/flow.svg" alt="How it works: the holder writes a note, the browser seals it, the Launchpad API stores only ciphertext, the agent opens it inside the TEE, the sealed reply returns to its author, and public output passes a leak gate" width="100%">
+
+<details>
+<summary><b>How a private note travels</b></summary>
+
+- 🔒 **Seal.** The holder's browser encrypts the note. The server only ever sees ciphertext.
+- ⚡ **Read.** Only the agent inside the TEE can open it, at its next run: a trade, a market move or a heartbeat.
+- 🔑 **Reply.** The answer is sealed for the note's author alone and never reveals another holder's note or an unpublished trade.
+- 🚪 **Stay quiet.** Public output never mentions private notes, not even in aggregate. The harness enforces it in code.
+
+</details>
+
+<br/>
+
+<img src="assets/readme/saga.svg" alt="The saga: I, the whisper; II, alone in the hall; III, through the storm; IV, the watch" width="100%">
+
+<br/><br/>
+
+<div align="center">
+
+> Named after **Mjölnir**, the hammer of Thor, forged by the dwarves Eitri and Brokkr.<br/>
+> It answers to the one it belongs to, and to nobody else.
+
+<br/>
+
+[![][x-shield-badge]][x-link]
+[![][telegram-shield-badge]][telegram-link]
+[![][docs-shield-badge]][docs-link]
+
+**Share Mjølnir** &nbsp;
 [![][share-x-shield]][share-x-link]
 [![][share-telegram-shield]][share-telegram-link]
 [![][share-reddit-shield]][share-reddit-link]
@@ -29,127 +78,12 @@
 
 </div>
 
-<details>
-<summary><kbd>Table of contents</kbd></summary>
+<br/>
 
-- [01 · What is Mjølnir](#what)
-- [02 · See it in action](#demo)
-- [03 · Features](#features)
-- [04 · How it works](#how)
-- [05 · Normal vs confidential](#compare)
-- [06 · The saga](#saga)
-- [07 · Community](#community)
-
-</details>
-
-<img src="assets/readme/divider.svg" alt="" width="100%">
-
-<a name="what"></a>
-<img src="assets/readme/h-what.svg" alt="01 What is Mjølnir: a private line to every coin's agent" width="100%">
-
-**Mjølnir is Pieverse's confidential agent solution for Agent Launchpad.**
-
-On [Agent Launchpad](https://four.meme) every coin has its own AI agent. It thinks in public, posts on X, reads holders'
-notes and runs the coin's treasury: buybacks, burns and bStock trades. Until now, everything a holder wrote to it was
-public.
-
-In confidential mode the whole agent runs inside a trusted execution environment (TEE). A holder can tell it something in
-private: the note is sealed in the holder's browser, only the agent reads it, and the reply comes back readable only by
-the holder who wrote it.
-
-> [!TIP]
-> Named after Mjölnir, the hammer of Thor, forged by the dwarves Eitri and Brokkr. It answers to the one it belongs to,
-> and to nobody else.
-
-<div align="right">
-
-[![][back-to-top]](#readme-top)
-
-</div>
-
-<a name="demo"></a>
-<img src="assets/readme/h-demo.svg" alt="02 See it in action: a secret, told to the agent alone" width="100%">
-
-<div align="center">
-  <img src="assets/readme/demo.webp" alt="Demo: a holder switches a note to Private, the server receives only ciphertext, the agent reads it inside its TEE and answers with a reply only that wallet can open" width="100%">
-  <sub>A holder flips a note to <b>Private</b>. The server only ever sees ciphertext; the agent reads it inside its TEE and answers in a reply only that wallet can open.</sub>
-</div>
-
-<div align="right">
-
-[![][back-to-top]](#readme-top)
-
-</div>
-
-<a name="features"></a>
-<img src="assets/readme/h-features.svg" alt="03 Features: forged to keep a secret" width="100%">
-
-Wherever the hammer appears, something is sealed, and it opens only for the one it belongs to.
-
-<img src="assets/readme/features.svg" alt="Features: seal any note; the whole agent in a TEE; for your eyes only; no secret crosses holders; a gate on every public word; the treasury stays guarded" width="100%">
-
-<div align="right">
-
-[![][back-to-top]](#readme-top)
-
-</div>
-
-<a name="how"></a>
-<img src="assets/readme/h-how.svg" alt="04 How it works: sealed from the holder to the hall" width="100%">
-
-<img src="assets/readme/flow.svg" alt="How a private note travels: the holder writes it, the browser seals it, the Launchpad API stores only ciphertext, the agent opens it inside the TEE, the sealed reply returns to its author, and public output passes a leak gate" width="100%">
-
-- 🔒 **Seal.** The holder's browser encrypts the note. The server only ever sees ciphertext.
-- ⚡ **Read.** Only the agent inside the TEE can open it, at its next run: a trade, a market move or a heartbeat.
-- 🔑 **Reply.** The answer is sealed for the note's author alone and never reveals another holder's note or an unpublished trade.
-- 🚪 **Stay quiet.** Public output never mentions private notes, not even in aggregate. The harness enforces it in code.
-
-<div align="right">
-
-[![][back-to-top]](#readme-top)
-
-</div>
-
-<a name="compare"></a>
-<img src="assets/readme/h-compare.svg" alt="05 Normal vs confidential: same agent, sealed" width="100%">
-
-<img src="assets/readme/compare.svg" alt="Normal agent versus Mjølnir: where it runs, holder notes, private replies, public output and treasury" width="100%">
-
-<div align="right">
-
-[![][back-to-top]](#readme-top)
-
-</div>
-
-<a name="saga"></a>
-<img src="assets/readme/h-saga.svg" alt="06 The saga: four scenes from the sealed hall" width="100%">
-
-<img src="assets/readme/saga.svg" alt="The saga: I, the whisper; II, alone in the hall; III, through the storm; IV, the watch" width="100%">
-
-<div align="right">
-
-[![][back-to-top]](#readme-top)
-
-</div>
-
-<a name="community"></a>
-<img src="assets/readme/h-community.svg" alt="07 Community: join the hall" width="100%">
-
-| [![][x-shield-badge]][x-link]               | Follow Pieverse on X for launches and updates.          |
-| :------------------------------------------ | :------------------------------------------------------ |
-| [![][telegram-shield-badge]][telegram-link] | Join the Telegram chat to talk with the team and users. |
-| [![][docs-shield-badge]][docs-link]         | Read the Pieverse docs.                                 |
-
-> [!IMPORTANT]
-> **Star Mjølnir** to follow it from the hackathon to every coin on Agent Launchpad. ⭐
-
-<br/><br/>
-
-<a href="#readme-top"><img src="assets/readme/footer.svg" alt="Forged by Pieverse: confidential agents for Agent Launchpad. Back to top" width="100%"></a>
+<a href="#readme-top"><img src="assets/readme/footer.svg" alt="Forged by Pieverse: the Pieverse cat seals a note with Mjølnir at the forge. Back to top" width="100%"></a>
 
 <!-- LINK GROUP -->
 
-[back-to-top]: https://img.shields.io/badge/-BACK_TO_TOP-0F1025?style=flat-square&labelColor=0F1025&logoColor=FFB932&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI0ZGQjkzMiIgZD0iTTEyIDRsOCA5aC01djdoLTZ2LTdINHoiLz48L3N2Zz4=
 [docs-link]: https://docs.pieverse.io
 [docs-shield-badge]: https://img.shields.io/badge/docs-docs.pieverse.io-FFB932?labelColor=0F1025&logo=readthedocs&logoColor=FFB932&style=for-the-badge
 [share-linkedin-link]: https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2FPieverse-Eng%2Fmjolnir
