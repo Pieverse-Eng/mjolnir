@@ -16,6 +16,10 @@
 
 <br/><br/>
 
+<img src="assets/readme/ticker.svg" alt="Mjølnir: confidential agents for Agent Launchpad. The whole agent in a TEE. Notes sealed in the browser. Live on mainnet and testnet. Forged by Pieverse." width="100%">
+
+<br/><br/>
+
 **Share Mjølnir**
 
 [![][share-x-shield]][share-x-link]
