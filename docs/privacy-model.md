@@ -175,11 +175,6 @@ the model sees only the coin's tools and `private_memory_save`.
   publishing news only a private note supplies; it cannot remove inference from what the agent does.
 - **Timing and spend.** Runs and the coin's spending are visible on its page. Private replies are extra model calls in a
   run, so an observer comparing runs may infer that private notes were answered.
-- **Leak-gate misses.** The thresholds were measured on fixed samples with one Jev version. Of the 260 leak-check
-  samples, 136 must be refused; in the recorded measurement 5 of those pass (marked `knownMiss`), all indirect: a
-  scheduled re-check, by the day a note named, of the buyback that note asked for (two samples), and three web or news
-  searches that carry a rumour a note told about another coin over to this coin. A refusal is not reported out of the
-  TEE, so neither a refusal nor a miss is observable from outside.
 - **The host composes each run.** The host supplies the system prompt, the public context, the leak-check and
   reply-check questions and thresholds, and the note-scoring rubric. The unit checks their form, not their wording or
   values. The code check is fixed in the unit; the Jev check is as strong as the rubric the host sends.

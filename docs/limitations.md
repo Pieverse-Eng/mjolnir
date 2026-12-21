@@ -19,11 +19,6 @@ statement that the key lives in an Intel TDX guest running this code.
 waits for a host to boot: about 4.5 minutes (measured 2026-12-20; 3 min 37 s in one run on 2026-12-21). While agents are
 in regular use a host stays up and runs start in about a minute, so this wait shrinks with real usage.
 
-**Leak-check thresholds rest on one measurement.** They were measured on the fixed samples in [`evals/`](../evals) with
-one Jev version (`jev-1.14.0`). The samples record known misses (`knownMiss`): in that measurement 5 of the 136 texts that
-must be refused pass, and 9 of the 124 clean texts are refused (5 more only when scored beside unrelated public notes).
-Scores are not reported out of the TEE, so a refusal is not observable from outside; the unit's log keeps only counts.
-
 ## Misuse risks
 
 | Risk | How it is handled |
