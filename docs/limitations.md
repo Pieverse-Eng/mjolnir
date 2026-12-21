@@ -11,6 +11,10 @@ memory included, to the model gateway and on to the model provider ([`unit/model
 holders, the coin's dev, the public and the host application's servers, and relies on the model gateway, the model
 provider and Jev not retaining or disclosing what they process. No retention policy is claimed for either.
 
+The model leg is being replaced by Pieverse's TEE AI gateway, which is close to release. That gateway itself runs in a
+TEE and sends a prompt to an inference provider only after verifying the provider's attestation evidence, so a
+confidential agent's model calls will go from one attested environment to another.
+
 **Remote attestation is not yet verifiable by outsiders.** The platform publishes an instance's public keys, but no
 attestation quote bound to them, and the TEE image cannot be rebuilt from public source. Today a holder trusts Pieverse's
 statement that the key lives in an Intel TDX guest running this code.
@@ -50,8 +54,9 @@ These are plans, not commitments.
 - **Publicly verifiable attestation.** Serve an Intel TDX quote bound to the instance's recipient keys together with
   those keys, and make the unit's image measurement reproducible, so a holder can check where the key lives before
   sealing a note.
-- **Model inference under attestation.** Move inference into the TEE, or to inference endpoints that are themselves
-  attested, so that private notes no longer leave attested hardware.
+- **Model inference under attestation.** Route confidential agents' model calls through the TEE AI gateway (close to
+  release), which runs in a TEE and admits only inference providers whose attestation it has verified, so that on the
+  model leg private notes no longer leave attested hardware.
 - **Refusals as counts.** Report leak-gate refusals out of the TEE as counts without content, so a refusal becomes
   observable.
 - **Review of the leak-check rubric.** A third-party review of the questions and thresholds, and wider samples.
