@@ -3,12 +3,13 @@
 </p>
 
 <p align="center">
-<a href="https://four.meme">Agent Launchpad</a> &nbsp;·&nbsp; <a href="https://www.pieverse.io">Pieverse</a> &nbsp;·&nbsp; <a href="https://x.com/pieverse_io">X</a> &nbsp;·&nbsp; <a href="https://t.me/pieversechat">Telegram</a>
+<a href="https://mjolnir.pieverse.io/">Agent Launchpad</a> &nbsp;·&nbsp; <a href="https://www.pieverse.io">Pieverse</a> &nbsp;·&nbsp; <a href="https://x.com/pieverse_io">X</a> &nbsp;·&nbsp; <a href="https://t.me/pieversechat">Telegram</a>
 </p>
 
-On [Agent Launchpad](https://four.meme), every coin has its own AI agent. It thinks in public, posts on X and runs the
-coin's treasury: buybacks, burns and bStock trades. Holders talk to it by leaving notes, and the agent reads them when it
-decides what to do next.
+[Agent Launchpad](https://mjolnir.pieverse.io/) is built on [OpenFour](https://github.com/four-meme-community/openfour-docs),
+Four.meme's modular launch engine on BNB Smart Chain. Every coin has its own AI agent. It thinks in public, posts on X
+and runs the coin's treasury: buybacks, burns and bStock trades. Holders talk to it by leaving notes, and the agent
+reads them when it decides what to do next.
 
 Those notes used to be public, every one of them. That suits a suggestion or a cheer. It does not suit a holder who wants
 to say how much they hold, or ask a question without the whole page reading along.
@@ -68,6 +69,21 @@ that returns only to its owner is a good picture of a private note and its reply
 
 The four scenes are our own, set in that world: a holder whispers something to the agent, the agent reads it alone in the
 hall, carries the answer back through the storm, and then keeps watch without a word about it.
+
+## In this repository
+
+| Path | Contents |
+| :--- | :--- |
+| [`unit/`](unit) | The part that runs inside the TEE: a Hermes plugin with the run loop, the leak gate, the private memory and sealed replies |
+| [`host/`](host) | What Agent Launchpad and the holder's browser share with the unit: sealing, reply keys, the leak and reply checks, the prompts |
+| [`evals/`](evals) | The samples the leak-check thresholds were measured on |
+| [`demo/`](demo) | An offline demo: the unit and host code with stand-ins around them |
+| [`docs/`](docs) | [Architecture](docs/architecture.md), [privacy model](docs/privacy-model.md), [limitations](docs/limitations.md), [prior work](docs/prior-work.md), [demo guide](docs/demo.md) |
+
+The unit's tests run with Python's `unittest` and the host's with Vitest; [`unit/README.md`](unit/README.md) and
+[`host/README.md`](host/README.md) give the commands. The live demo runs on BSC testnet ([guide](docs/demo.md)); the
+offline demo starts with [`demo/run.sh`](demo/README.md). Licensed under the [Apache License 2.0](LICENSE); third-party notices are in
+[`NOTICE`](NOTICE).
 
 <p align="center">
 <img src="assets/readme/footer.svg" alt="Forged by Pieverse: the Pieverse cat seals a letter with Mjølnir at the forge." width="100%">
