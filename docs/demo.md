@@ -77,7 +77,15 @@ and about 0.07 tBNB.
 
 ## Offline demo
 
-The offline demo in `demo/` runs this repository's `unit/` and `host/` code on one machine, with stand-ins for the TEE,
-the TEE supervisor, the host's tool server, the model and Jev. Its entry is `demo/run.sh`, and it prints which parts are
-stand-ins. Use it to see what the live demo cannot show, such as the leak gate refusing a thought. See
-[prior-work.md](prior-work.md#what-is-simulated-and-where) for what is real in each setting.
+The offline demo in [`demo/`](../demo) runs this repository's `unit/` and `host/` code on one machine, with stand-ins
+for the TEE, the TEE supervisor, the host's tool server, the model, Jev and the wallet. It needs no account, key or
+network service:
+
+```sh
+demo/run.sh
+```
+
+It prints a transcript, checks every claim in it and says which parts are stand-ins
+([`demo/README.md`](../demo/README.md)). Use it to see what the live demo cannot show: the leak gate refusing a thought
+that quotes a private note. See [prior-work.md](prior-work.md#what-is-simulated-and-where) for what is real in each
+setting.

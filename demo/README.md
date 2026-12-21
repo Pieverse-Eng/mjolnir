@@ -22,8 +22,8 @@ Prerequisites:
   [`host/README.md`](../host/README.md) describes (`bun install --frozen-lockfile`, which builds `host/dist`).
 
 The first run downloads those packages; after that the demo needs no network, and it clears proxy settings for its own
-process so that every connection stays on loopback. Setup messages go to stderr and the
-transcript to stdout, so `demo/run.sh > transcript.txt` keeps the transcript only. Two runs print the same transcript.
+process so that every connection stays on loopback. Setup messages go to stderr and the transcript to stdout, so
+`demo/run.sh > transcript.txt` keeps the transcript only. Two runs print the same transcript.
 
 ## What one run shows
 
@@ -36,8 +36,8 @@ transcript to stdout, so `demo/run.sh > transcript.txt` keeps the transcript onl
    delivers the run to the unit's run listener.
 4. **The agent runs.** The scripted model first writes a thought that quotes the note; the leak gate's code check
    refuses it (a copied stretch of 24 or more normalized characters of a kept note), and the demo checks that it was
-   refused before any Jev call and never reached the host. The model then publishes a clean thought, a tool call and a closing line, which
-   pass the gate and arrive at the host.
+   refused before any Jev call and never reached the host. The model then publishes a clean thought, a tool call and a
+   closing line, which pass the gate and arrive at the host.
 5. **The private reply.** The unit writes the reply in a request of its own, checks it, seals it to the note's
    `replyKey`, and the host receives only the sealed form. The holder's browser opens it with `openNoteReply`; a
    different key fails to open it.
