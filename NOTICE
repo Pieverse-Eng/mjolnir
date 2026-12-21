@@ -85,3 +85,15 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+--------------------------------------------------------------------------------
+Fonts
+
+assets/readme/flow.svg, assets/readme/footer.svg and assets/readme/hero.svg embed
+subsets of the following fonts, each under the SIL Open Font License, Version 1.1
+(https://openfontlicense.org).
+
+- DM Sans (https://github.com/googlefonts/dm-fonts)
+  Copyright 2014 The DM Sans Project Authors
+- Geist Mono (https://github.com/vercel/geist-font), in flow.svg
+  Copyright 2023 Vercel, in collaboration with basement.studio

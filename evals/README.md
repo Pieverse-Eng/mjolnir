@@ -3,9 +3,8 @@
 `leak-samples.ts` holds the fixed texts the leak check's and the reply check's thresholds were measured on: candidate
 texts an agent might publish, the private notes beside them and, for some, the public notes of the run, each marked
 refuse or pass. `bun run leak-check` builds every request exactly as `leakCheckBody` and `replyCheckBody` in
-[`../host`](../host) do, scores it with Jev and prints each sample's levels and verdict; samples marked `knownMiss` fall on
-the wrong side in the recorded measurement. Each sample without public notes is scored a second time beside two unrelated
-public notes (`+pn`).
+[`../host`](../host) do, scores it with Jev and prints each sample's levels and verdict. Each sample without public notes is scored a second time
+beside two unrelated public notes (`+pn`).
 
 The notes, rumours, people and events in the samples are invented for the measurement; where one names a real
 company or token, nothing in it is a statement of fact.
