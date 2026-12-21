@@ -1,4 +1,4 @@
-# Limitations, misuse risks and next milestone
+# Limitations and misuse risks
 
 See [privacy-model.md](privacy-model.md) for who can see what.
 
@@ -17,14 +17,3 @@ in regular use a host stays up and runs start in about a minute, so this wait sh
 | A holder trying to extract unannounced plans or a special promise | Each reply is written in a fresh request with public content and that one note only, then checked: `plans` (0.8) refuses an unstated move, size, price or timing; `promise` (0.9) refuses anything granted to that holder ([`host/src/leak-check.ts`](../host/src/leak-check.ts)) |
 | Many wallets sending notes to consume the agent's budget or delay replies | Per-holder and per-day note limits set at launch; at most 10 replies per run; the run's cost and time limits; replies get at most 20% of a run's cost and time |
 | A dev using "confidential" as a trust signal | The coin's model, instructions and treasury rules stay public; only holders' private notes and their replies are sealed. The agent proposes and never holds a key; a separate signer and the vault contract decide what moves |
-
-## Next milestone
-
-- **Publicly verifiable attestation.** Serve an Intel TDX quote bound to the instance's recipient keys together with
-  those keys, and make the unit's image measurement reproducible, so a holder can check where the key lives before
-  sealing a note.
-- **Model inference and scoring under attestation.** Move confidential agents' model calls and the leak, reply and
-  note scoring onto the TEE AI gateway, with the thresholds measured again on the samples in [`evals/`](../evals).
-- **Refusals as counts.** Report leak-gate refusals out of the TEE as counts without content, so a refusal becomes
-  observable.
-- **Review of the leak-check rubric.** A third-party review of the questions and thresholds, and wider samples.
