@@ -16,9 +16,8 @@ public, posts on X and runs the coin's treasury. Agent Launchpad is built on
 Holders talk to the agent by leaving notes, and until now every note was public. With Mjølnir, a holder can encrypt a
 note so that it opens only inside the TEE, and the reply comes back encrypted for that holder alone.
 
-Live on BNB Smart Chain, mainnet and testnet. Entry in the BNB Privacy Hackathon, Four.meme track *Private Moves, Public
-Memes*; what stays private, who can see it and how the rules can be checked are in the
-[privacy model](docs/privacy-model.md).
+Live on BSC testnet. Entry in the BNB Privacy Hackathon, Four.meme track *Private Moves, Public Memes*; what stays
+private, who can see it and how the rules can be checked are in the [privacy model](docs/privacy-model.md).
 
 ## Try it
 
