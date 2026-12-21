@@ -59,7 +59,7 @@ flowchart LR
 | Supervisor → unit | The run with each note opened (`text`, `replyKey`, `author`, `issuedAt`, `id`) or marked `unread` | Plaintext over loopback, inside the TEE ([`unit/service.py`](../unit/service.py)) |
 | Unit → host | Tool calls, thoughts and the closing line; sealed private replies; `finish` with status, stop reason, a fixed error code, read note ids and usage | Plaintext public items after the leak gate; replies sealed ([`unit/gate.py`](../unit/gate.py)) |
 | Unit → model gateway | The run's messages: system prompt, public context, the run's shown private notes (id, time, text, scores; not the author), the private memory | Plaintext request bodies to the gateway URL from the managed configuration ([`unit/model.py`](../unit/model.py)) |
-| Unit → Jev | Note text for scoring; for each public item with free text the kept notes with their authors, the private memory, what the run published and the candidate; for each reply its note and the candidate | Plaintext request bodies over HTTPS to a fixed endpoint ([`unit/jev.py`](../unit/jev.py)) |
+| Unit → Jev | Note text for scoring; for each public item with free text the kept notes, the private memory, what the run published and the candidate; for each reply its note and the candidate | Plaintext request bodies over HTTPS to a fixed endpoint ([`unit/jev.py`](../unit/jev.py)) |
 | Host → browser | Public notes and items to everyone; a private note and its sealed reply only to its author's signed-in wallet | Replies stay sealed until the browser opens them |
 
 Every HTTP client in the unit refuses redirects ([`unit/transport.py`](../unit/transport.py)), and the Jev endpoint is
@@ -155,7 +155,7 @@ sequenceDiagram
 | --- | --- | --- |
 | [`unit/tests/`](../unit/tests) | The leak gate's code and Jev checks, fail-closed paths, delivery retries, the run loop, note scoring and withholding, private replies and their fresh requests, kept notes, the run lease, the listener | `unittest` with loopback fakes for the host, Jev and the model gateway; [`reply-vectors.json`](../unit/tests/reply-vectors.json) holds replies sealed by the Python and the supervisor's TypeScript implementation |
 | [`host/test/`](../host/test) | Sealed runs, notes and settings opened by an independent HPKE implementation on `node:crypto` ([`host/src/testing.ts`](../host/src/testing.ts)); reply-key derivation; reply seal and open; the leak-check and reply-check bodies; the prompt swap | Vitest |
-| [`evals/`](../evals) | The thresholds against fixed samples | By hand, against Jev (paid calls, not in CI) |
+| [`evals/`](../evals) | The thresholds against fixed samples | Measured against Jev, outside CI |
 
 The unit and host tests run in CI ([`.github/workflows/`](../.github/workflows)).
 

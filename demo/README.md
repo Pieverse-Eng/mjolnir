@@ -63,7 +63,7 @@ Simulated:
 | The activity socket | Not served. Run leases are off (`TENANT_RUNTIME_RUN_LEASE_REPORTING_ENABLED` unset), so `activity.run_activity()` returns none and the run starts without a lease, as in the unit's tests. |
 | The host application's tool server | Loopback routes in `standins.py`, served by the unit's test server (`unit/tests/fakes.py`): one tool, `post_update`. |
 | The model | Scripted answers from `scenario.json`. |
-| Jev | Every question scores 0.0, below every threshold, so only the code check refuses anything in this run. The Jev check fails closed in the real unit (no valid answer refuses the item); `unit/tests/test_gate.py` covers that, the demo does not. |
+| Jev | Every question scores 0.0, below every threshold, so the code check is what refuses the quoting thought in this run. The Jev check and its fail-closed paths are covered by `unit/tests/test_gate.py`. |
 | The wallet | The NoteReplyKey signature is the fixed test vector of `host/test/crypto.test.ts`. |
 | Random numbers | In the Node steps they come from a fixed seed so the transcript repeats. The unit's reply seal uses the system's random source, so the transcript shows the sealed reply's length, not its bytes. |
 

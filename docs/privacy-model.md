@@ -27,14 +27,14 @@ ciphertext but sees who sent a private note, when, and how large it was.
 | Other holders and the public | No | No | No | No | No |
 | The coin's dev | No | No | No | No | As the public |
 | Host application servers and operators | No (ciphertext) | No (sealed to the author) | No | Yes | Yes |
-| Network observer | No (HPKE from the browser to the TEE; see below for the unit's outbound requests) | No | No | Traffic to the host only | Traffic patterns only |
+| Network observer | No (HPKE from the browser to the TEE) | No | No | Traffic to the host only | Traffic patterns only |
 | TEE platform operator | No, given Intel TDX isolation (see trust assumptions) | Same | Same | Yes (as the host) | Yes |
 | Model gateway and model provider | Yes, for each shown note | Yes | Yes | No author is sent; the time is | Per request |
-| Jev | Yes, with the author's address | Yes | Yes | Yes | Per request |
+| Jev | Yes | Yes | Yes | Yes | Per request |
 | The note's author | Own notes only | Own replies only | No | Own notes only | No |
 
-The unit's requests to Jev go to a fixed `https://` endpoint; the model gateway's URL comes from the instance's managed
-configuration, so the protection of that leg depends on that configuration.
+The unit's requests to Jev go to a fixed `https://` endpoint, and its model gateway comes from the instance's managed
+configuration, never from a user's own (see 9).
 
 The coin's dev has no access beyond a holder's: the dev cannot read private notes or learn their count. The leak check's
 questions and thresholds come from this repository's `host/` package, not from anything the dev sets.
@@ -113,8 +113,7 @@ published. A refused closing line is rewritten once (see 6).
 
 Before the run, each note is scored with the host's `noteScoring` rubric. A note at or above `withholdAt` on any question
 counts as read but its text is never placed in a model request; its author receives the fixed text
-`NOTE_REPLY_WITHHELD` ([`host/src/prompts.ts`](../host/src/prompts.ts)) with no model or Jev call. The note-scoring
-questions and `withholdAt` thresholds are the host application's and are not part of this repository.
+`NOTE_REPLY_WITHHELD` ([`host/src/prompts.ts`](../host/src/prompts.ts)) with no model or Jev call.
 
 ### 6. Fresh requests carry public content only
 
@@ -161,8 +160,8 @@ the model sees only the coin's tools and `private_memory_save`.
 ## What is not protected
 
 - **Model inference and scoring are outside the TEE today.** The model gateway and model provider receive the run's
-  messages, shown private notes and private memory included; Jev receives the notes with their authors' addresses, the
-  private memory and every candidate text. Both move onto Pieverse's TEE AI gateway
+  messages, shown private notes and private memory included; Jev receives the notes, the private memory
+  and every candidate text. Both move onto Pieverse's TEE AI gateway
   ([limitations.md](limitations.md)).
 
 ## Trust assumptions

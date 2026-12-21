@@ -27,8 +27,6 @@ in regular use a host stays up and runs start in about a minute, so this wait sh
 
 ## Next milestone
 
-These are plans, not commitments.
-
 - **Publicly verifiable attestation.** Serve an Intel TDX quote bound to the instance's recipient keys together with
   those keys, and make the unit's image measurement reproducible, so a holder can check where the key lives before
   sealing a note.

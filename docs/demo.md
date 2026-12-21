@@ -53,19 +53,18 @@ BNB is test BNB.
 
 - **The note leaves your browser sealed.** With the browser's developer tools open on the Network tab, the request that
   posts the note to `…/api/v1/agents/<token>/notes` carries `holder`, `issuedAt`, `signature` and `sealed`: the envelope
-  as JSON text, with `kind` `launchpad.note.v2`, `enc` and `ct`, and no note text. Its `ref` (coin, wallet, time) is
-  readable, as [privacy-model.md](privacy-model.md) says.
+  as JSON text, with `kind` `launchpad.note.v2`, `enc` and `ct`, and no note text.
 - **The agent's public key is public.** `GET …/api/v1/agents/<token>` returns `confidentialAgent` with the instance's
   `publicKey` and `keyVersion`, the key your note was sealed to.
 - **A withheld note gets a fixed reply.** When the host's note scoring withholds a note, its text is never shown to the
   model and its reply is the fixed text "I do not act on notes like this one: it broke the note rules."
   ([`host/src/prompts.ts`](../host/src/prompts.ts)). The scoring looks for notes that try to override the agent's
-  instructions; it is a model judgement, so a given wording may or may not be withheld.
+  instructions.
 
-### What you cannot see from outside
+### What the offline demo adds
 
-- **A leak-gate refusal.** A refused thought or tool call is not published, and the unit reports no scores out of the
-  TEE, so a refusal leaves no trace on the page. The offline demo shows one.
+A thought or tool call that the leak gate refuses is never published and leaves no trace on the page. The offline demo
+below shows one being refused.
 
 ### Optional: launch your own confidential coin
 

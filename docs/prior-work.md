@@ -47,4 +47,4 @@ This repository is licensed under the Apache License, Version 2.0 ([`LICENSE`](.
 | Offline demo ([`demo/`](../demo), entry `demo/run.sh`) | This repository's `unit/` and `host/` code | The TEE, the TEE supervisor, the host's tool server, the model, Jev (every score 0.0, so only the gate's code check refuses) and the wallet signature. The transcript says which parts are stand-ins |
 | Unit tests ([`unit/tests/`](../unit/tests)) | The unit's code | Loopback fakes for the host, Jev and the model gateway ([`unit/tests/fakes.py`](../unit/tests/fakes.py)) |
 | Host tests ([`host/test/`](../host/test)) | The host package and the generated crypto bundles | An independent HPKE opener on `node:crypto` with a fixed RFC 7748 test recipient ([`host/src/testing.ts`](../host/src/testing.ts)) |
-| Leak samples ([`evals/`](../evals)) | Real Jev scores, by hand | Invented notes and candidate texts |
+| Leak samples ([`evals/`](../evals)) | Real Jev scores | Invented notes and candidate texts |
