@@ -106,10 +106,11 @@ hall, carries the answer back through the storm, and then keeps watch without a 
 | [`demo/`](demo) | An offline demo: the unit and host code with stand-ins around them |
 | [`docs/`](docs) | [Architecture](docs/architecture.md), [privacy model](docs/privacy-model.md), [limitations](docs/limitations.md), [prior work](docs/prior-work.md), [demo guide](docs/demo.md) |
 
-The unit's tests run with Python's `unittest` and the host's with Vitest; [`unit/README.md`](unit/README.md) and
-[`host/README.md`](host/README.md) give the commands. The live demo runs on BSC testnet ([guide](docs/demo.md)); the
-offline demo starts with [`demo/run.sh`](demo/README.md). Licensed under the [Apache License 2.0](LICENSE); third-party notices are in
-[`NOTICE`](NOTICE).
+- **Tests.** The unit's run with Python's `unittest`, the host's with Vitest. [`unit/README.md`](unit/README.md) and
+  [`host/README.md`](host/README.md) give the commands.
+- **Demos.** The live demo runs on BSC testnet ([guide](docs/demo.md)). The offline demo starts with
+  [`demo/run.sh`](demo/README.md).
+- **License.** [Apache License 2.0](LICENSE). Third-party notices are in [`NOTICE`](NOTICE).
 
 <p align="center">
 <img src="assets/readme/footer.svg" alt="Forged by Pieverse: the Pieverse cat seals a letter with Mjølnir at the forge." width="100%">
