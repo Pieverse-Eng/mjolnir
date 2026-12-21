@@ -1,7 +1,7 @@
 # Privacy model
 
-This document states what Mjølnir keeps private, from whom, by which mechanism, and what it does not protect. Code
-references point into this repository; the parties are described in [architecture.md](architecture.md).
+This document states what Mjølnir keeps private, from whom and by which mechanism. Code references point into this
+repository; the parties are described in [architecture.md](architecture.md).
 
 In short: a private note and its reply are readable only inside the TEE, by the note's author, and by the external
 services the agent uses to think (the model gateway and model provider) and to check its output (Jev). Everything the
@@ -156,13 +156,6 @@ carried to another host. The Jev endpoint is a constant (`JEV_URL`); the only ov
 [`unit/README.md`](../unit/README.md), the agent's image build refuses to contain. The model gateway's URL and key come
 from the managed Hermes configuration, never from the user's own (`read_settings`). The unit registers no Hermes tool;
 the model sees only the coin's tools and `private_memory_save`.
-
-## What is not protected
-
-- **Model inference and scoring are outside the TEE today.** The model gateway and model provider receive the run's
-  messages, shown private notes and private memory included; Jev receives the notes, the private memory
-  and every candidate text. Both move onto Pieverse's TEE AI gateway
-  ([limitations.md](limitations.md)).
 
 ## Trust assumptions
 

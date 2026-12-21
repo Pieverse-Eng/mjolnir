@@ -1,15 +1,8 @@
 # Limitations, misuse risks and next milestone
 
-See [privacy-model.md](privacy-model.md) for the full list of what is and is not protected.
+See [privacy-model.md](privacy-model.md) for who can see what.
 
 ## Known limitations
-
-**Model inference and scoring run outside the TEE today.** The unit calls the model through a model gateway
-([`unit/model.py`](../unit/model.py)) and scores notes and outgoing text with Jev ([`unit/jev.py`](../unit/jev.py)), so
-both services receive private notes in plaintext. Pieverse's TEE AI gateway, close to release, replaces both: it runs in
-a TEE and sends a prompt only to an inference provider whose attestation it has verified, and a judging model served
-through it takes over the scoring, so that a private note stays on attested hardware from the browser's seal to the
-agent's reply.
 
 **Cold start.** While usage is low, no TEE host is kept warm. When no confidential agent has run recently, the first run
 waits for a host to boot: about 4.5 minutes (measured 2026-12-20; 3 min 37 s in one run on 2026-12-21). While agents are
