@@ -7,6 +7,9 @@ refuse or pass. `bun run leak-check` builds every request exactly as `leakCheckB
 the wrong side in the recorded measurement. Each sample without public notes is scored a second time beside two unrelated
 public notes (`+pn`).
 
+The notes, rumours, people and events in the samples are invented for the measurement; where one names a real
+company or token, nothing in it is a statement of fact.
+
 ```sh
 bun install --frozen-lockfile
 TYPESAFE_API_KEY=… bun run leak-check                 # every sample, 10 requests at a time
