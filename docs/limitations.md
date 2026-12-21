@@ -19,18 +19,9 @@ confidential agent's model calls will go from one attested environment to anothe
 attestation quote bound to them, and the TEE image cannot be rebuilt from public source. Today a holder trusts Pieverse's
 statement that the key lives in an Intel TDX guest running this code.
 
-**The host composes each run.** The host application supplies the system prompt, the public context, the note-scoring
-rubric and the leak-check and reply-check questions and thresholds. The unit checks their form
-(`valid_leak_check`, `valid_note_reply` in [`unit/gate.py`](../unit/gate.py)), not their wording or values. The gate's
-code check is fixed in the unit; the Jev check is only as strong as the rubric the host sends. Holders trust the host to
-use this repository's `host/` package.
-
 **Cold start.** While usage is low, no TEE host is kept warm. When no confidential agent has run recently, the first run
 waits for a host to boot: about 4.5 minutes (measured 2026-12-20; 3 min 37 s in one run on 2026-12-21). While agents are
 in regular use a host stays up and runs start in about a minute, so this wait shrinks with real usage.
-
-**The host sees metadata.** Which wallet sent a private note, when, and its size; when a run read it; whether a reply was
-sent, and its size.
 
 **Leak-check thresholds rest on one measurement.** They were measured on the fixed samples in [`evals/`](../evals) with
 one Jev version (`jev-1.14.0`). The samples record known misses (`knownMiss`): in that measurement 5 of the 136 texts that
