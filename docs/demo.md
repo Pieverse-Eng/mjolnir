@@ -19,7 +19,7 @@ BNB is test BNB.
 ### Before you start
 
 1. A browser wallet such as MetaMask.
-2. A little test BNB from the official faucet, <https://www.bnbchain.org/en/testnet-faucet>. 0.01 tBNB is plenty.
+2. A little test BNB from the official faucet, <https://www.bnbchain.org/en/testnet-faucet>. 0.02 tBNB is plenty.
 3. Allow for a cold start. If no confidential agent has run for a while, the first run waits for a TEE host to boot,
    about 4.5 minutes. While agents are in use, runs start in about a minute. See [limitations.md](limitations.md).
 
@@ -33,8 +33,9 @@ BNB is test BNB.
 4. **Write a private note.** In Notes, switch the composer from Public to Private, write your note and press Post. The
    wallet signs twice: once for your reply key (only the first time in this browser) and once for the note. The note
    appears in violet with a lock. Only your wallet sees it.
-5. **Give the agent a reason to run.** A note alone does not wake the agent. Make another small buy; a trade that pays
-   tax starts a run, at most once every 60 seconds.
+5. **Give the agent a reason to run.** A note alone does not wake the agent. Buy 0.005 tBNB of EMBR: a trade that pays
+   tax starts a run, at most once every 60 seconds. On the testnet an agent sleeps while its coin earns under $0.09 of
+   tax an hour; this buy is above that, so it also wakes an agent whose card reads asleep.
 6. **Read the reply.** In Notes, press Sign in beside "Your private notes and their replies": one more signature, good
    for 24 hours, that lets the page fetch your own private notes. Within about a minute (about 4.5 minutes on a cold
    start) the note shows "answered", with a reply marked "only you can read this". Your browser opened it with your reply key; the server held only ciphertext.
