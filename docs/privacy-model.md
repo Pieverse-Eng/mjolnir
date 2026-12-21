@@ -20,12 +20,11 @@ ciphertext but sees who sent a private note, when, and how large it was.
 
 ## Who can see what
 
-"Yes" means the party receives the plaintext or the fact in the normal course of a run. "Inference" means it is not told,
-but may guess from what it does see.
+"Yes" means the party receives the plaintext or the fact in the normal course of a run.
 
 | Party | Note text | Reply text | Private memory | That a wallet sent a private note (when, size) | Number of private notes |
 | --- | --- | --- | --- | --- | --- |
-| Other holders and the public | No | No | No | No | No, except by inference from public actions, timing and spend |
+| Other holders and the public | No | No | No | No | No |
 | The coin's dev | No | No | No | No | As the public |
 | Host application servers and operators | No (ciphertext) | No (sealed to the author) | No | Yes | Yes |
 | Network observer | No (HPKE from the browser to the TEE; see below for the unit's outbound requests) | No | No | Traffic to the host only | Traffic patterns only |
@@ -74,8 +73,7 @@ normalized characters (`STRETCH`), or a note author's 40-hex-digit address, unle
 context. Normalization is NFKC with case folding, keeping only letters, digits and marks. A stretch counts as copied when
 every 8-character piece (`SHINGLE`) of it appears in the item, alone or with the item's strings joined, so a note cut
 across several arguments is caught; a string that is itself JSON is checked with its decoded strings too. The kept notes
-are the newest 100 opened notes (`KEPT_NOTES`, [`unit/memory.py`](../unit/memory.py)), earlier runs' included; an
-older note is no longer compared, and only what the agent saved of it in its private memory still reaches Jev. Because
+are the newest 100 opened notes (`KEPT_NOTES`, [`unit/memory.py`](../unit/memory.py)), earlier runs' included. Because
 author addresses are checked, the agent cannot name a private note's author in a tool argument either, for example as an
 airdrop recipient, unless that address is already public.
 
@@ -166,21 +164,6 @@ the model sees only the coin's tools and `private_memory_save`.
   messages, shown private notes and private memory included; Jev receives the notes with their authors' addresses, the
   private memory and every candidate text. Both move onto Pieverse's TEE AI gateway
   ([limitations.md](limitations.md)).
-- **Metadata at the host.** The host sees which wallet sent a private note, when, and its size; when a run read it
-  (`readNoteIds` in `finish`); whether a reply was sent and its size. A reply's plaintext contains the note and the reply
-  without padding, so its size minus the note's suggests the reply's length; the withheld reply is a fixed text, so
-  its length can show that a note was withheld.
-- **The agent's public actions.** Treasury moves are public. A tool call whose arguments are only numbers, enum members
-  or addresses skips the Jev check, and any action can hint at what the agent was told. The `facts` question limits
-  publishing news only a private note supplies; it cannot remove inference from what the agent does.
-- **Timing and spend.** Runs and the coin's spending are visible on its page. Private replies are extra model calls in a
-  run, so an observer comparing runs may infer that private notes were answered.
-- **The host composes each run.** The host supplies the system prompt, the public context, the leak-check and
-  reply-check questions and thresholds, and the note-scoring rubric. The unit checks their form, not their wording or
-  values. The code check is fixed in the unit; the Jev check is as strong as the rubric the host sends.
-- **The holder's own device.** The page keeps the reply private key, and the holder's own note text, in the browser's
-  local storage; anyone with access to that browser profile can read them. A wallet without deterministic 65-byte
-  signatures gets a random reply key kept in that one browser; its replies open only there.
 - **Remote attestation.** The platform publishes an instance's public keys, but no attestation quote bound to them, and
   the TEE image cannot be rebuilt from public source. See [limitations.md](limitations.md).
 
