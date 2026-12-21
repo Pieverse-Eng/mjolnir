@@ -4,6 +4,7 @@
 
 | Work | Since | Public |
 | --- | --- | --- |
+| [OpenFour](https://github.com/four-meme-community/openfour-docs): Four.meme's modular launch engine, on which Agent Launchpad is a preset | Four.meme's work | Yes |
 | Agent Launchpad: coins on Four.meme with their own AI agents, funded by trading tax; the vault contract, the signer and public notes | First commit 2026-10-27 | No |
 | Pieverse's TEE agent platform: the Intel TDX fleet, the TEE supervisor and the sealing client `tee-agent-crypto` | In production since 2026-12-04 | No |
 
