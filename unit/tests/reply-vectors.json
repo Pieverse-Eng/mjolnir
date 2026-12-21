@@ -1,0 +1,114 @@
+{
+	"recipientPrivateKey": "FoKT2NDsMFDfOrqcRlYe2Vm4VCU4b-Y8m1HGIwHqx1s",
+	"recipientPublicKey": "ZGguymcYJzIbrDwFva7GZL1qE9V6fjqLyQKeRtZq8jU",
+	"keys": [
+		{
+			"case": "a public key",
+			"replyKey": "ZGguymcYJzIbrDwFva7GZL1qE9V6fjqLyQKeRtZq8jU",
+			"valid": true
+		},
+		{
+			"case": "all zero",
+			"replyKey": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+			"valid": false
+		},
+		{
+			"case": "one (low order)",
+			"replyKey": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+			"valid": false
+		},
+		{
+			"case": "order 8 point",
+			"replyKey": "4Ot6fDtBuK4WVuP68Z_EatoJjeucMrH9hmIFFl9JuAA",
+			"valid": false
+		},
+		{
+			"case": "order 8 point (second)",
+			"replyKey": "X5yVvKNQjCSx0LFVnIPvWwREXMRYHI6G2CJO3dCfEVc",
+			"valid": false
+		},
+		{
+			"case": "p - 1 (low order)",
+			"replyKey": "7P_______________________________________38",
+			"valid": false
+		},
+		{
+			"case": "p (not canonical)",
+			"replyKey": "7f_______________________________________38",
+			"valid": false
+		},
+		{
+			"case": "p + 9 (not canonical)",
+			"replyKey": "9v_______________________________________38",
+			"valid": false
+		},
+		{
+			"case": "top bit set",
+			"replyKey": "ZGguymcYJzIbrDwFva7GZL1qE9V6fjqLyQKeRtZq8rU",
+			"valid": false
+		},
+		{
+			"case": "spare bits set",
+			"replyKey": "ZGguymcYJzIbrDwFva7GZL1qE9V6fjqLyQKeRtZq8jV",
+			"valid": false
+		},
+		{
+			"case": "padded",
+			"replyKey": "ZGguymcYJzIbrDwFva7GZL1qE9V6fjqLyQKeRtZq8jU=",
+			"valid": false
+		},
+		{
+			"case": "standard base64",
+			"replyKey": "+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/s",
+			"valid": false
+		},
+		{
+			"case": "31 bytes",
+			"replyKey": "ZGguymcYJzIbrDwFva7GZL1qE9V6fjqLyQKeRtZq8g",
+			"valid": false
+		},
+		{
+			"case": "33 bytes",
+			"replyKey": "ZGguymcYJzIbrDwFva7GZL1qE9V6fjqLyQKeRtZq8jUB",
+			"valid": false
+		},
+		{
+			"case": "not a string",
+			"replyKey": 7,
+			"valid": false
+		}
+	],
+	"refs": [
+		{
+			"token": "0xAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAb",
+			"author": "0xC1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1",
+			"issuedAt": "2026-12-17T08:00:00.000Z",
+			"ref": "0xabababababababababababababababababababab:0xc1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1:1797494400"
+		},
+		{
+			"token": "0xAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAb",
+			"author": "0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2",
+			"issuedAt": "2026-12-17T09:00:00.999+01:00",
+			"ref": "0xabababababababababababababababababababab:0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2:1797494400"
+		},
+		{
+			"token": "0xAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAb",
+			"author": "0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2",
+			"issuedAt": "2026-12-17T08:00:59Z",
+			"ref": "0xabababababababababababababababababababab:0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2:1797494459"
+		}
+	],
+	"unitSealed": {
+		"ref": "0xabababababababababababababababababababab:0xc1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1:1797494400",
+		"info": "pieverse/launchpad/note-reply/v1:0xabababababababababababababababababababab:0xc1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1:1797494400",
+		"plaintext": "{\"version\":1,\"note\":\"Will the team burn the unsold supply before the unlock? 🔥\",\"reply\":\"Thanks for asking. Nothing is planned for the unlock yet; the treasury rules are public on the coin page. ✓\"}",
+		"sealed": "X5JOVVTXl43u-TOu3IiFnCnLZ1c9KZlIEm5kFjcxWiBPjla4QP-OpV6-YIyUjBa0VLAtDOJZoGjRQe0Y0dX7JKtFCWjjXuf_zy47fl4df6bq0qxuSL2thbFPIjbFTrf_y08aO1QnLj4ba0Rp3yLbTlXDrvGC9oLT69wIM3xaT6Qv-r_zZucLMB4eqVTyTxq2bR1dLKEfaJxTEcs5sCAi4Xueo0ds8o8_UpNw2Dkh6XBNU9Urs2d9KGd_i8cWj53cSjqjzH0IHY-4l8WiNe6AyU7XhgO6wtsZpxnvhMomn6WeqXXOASZqpec6LmdBSVJJtVQc0Ud2a2HsvCg"
+	},
+	"platformSealed": {
+		"ref": "0xabababababababababababababababababababab:0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2:1797494400",
+		"info": "pieverse/launchpad/note-reply/v1:0xabababababababababababababababababababab:0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2:1797494400",
+		"plaintext": "{\"version\":1,\"note\":\"Is the dev wallet selling?\",\"reply\":\"No: it has not moved since launch; see the public treasury page.\"}",
+		"ephemeralPrivateKey": "_VAMBPUKXAJAEylT82vGDX06jBZaufKHlBWPnOfIPeQ",
+		"sealed": "uuSjJFbQNbPXLRiKQrt6vrL9Husq9Ogg6tRp7qPxVFiaQ5KGoYbG4nMGbrGZ6RwOBoKHe9Q3quZ77XHMafx1DeVU5s2D6EA5iLF-xs44xudzl-4_voYR-TD9jqxt3hco0rVmYRQcMYvQduOiWE_peob1hr0iv21BULLII8Fxt3BdJJJPcvSWvxUZmhn0XEqj0GQqJESJtH0oKY_KY9EOwQhoujk5z8NDWcLD4Q"
+	}
+}

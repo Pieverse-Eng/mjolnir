@@ -1,0 +1,6 @@
+name: pieverse-launchpad
+version: 1.0.0
+description: Runs a confidential launchpad agent's sealed runs with the coin's launchpad tools, a private memory and a leak gate on every public item.
+author: Pieverse
+kind: standalone
+provides_tools: []
