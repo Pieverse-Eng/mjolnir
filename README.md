@@ -6,23 +6,18 @@
 <a href="https://mjolnir.pieverse.io/">Try it on testnet</a> &nbsp;·&nbsp; <a href="docs/demo.md">Demo guide</a> &nbsp;·&nbsp; <a href="https://www.pieverse.io">Pieverse</a> &nbsp;·&nbsp; <a href="https://x.com/pieverse_io">X</a> &nbsp;·&nbsp; <a href="https://t.me/pieversechat">Telegram</a>
 </p>
 
-[Agent Launchpad](https://mjolnir.pieverse.io/) is built on [OpenFour](https://github.com/four-meme-community/openfour-docs),
-Four.meme's modular launch engine on BNB Smart Chain. Every coin has its own AI agent. It thinks in public, posts on X
-and runs the coin's treasury: buybacks, burns and bStock trades. Holders talk to it by leaving notes, and the agent
-reads them when it decides what to do next.
+**Mjølnir is Pieverse's confidential agent.** The whole agent runs inside a trusted execution environment (TEE), an Intel
+TDX virtual machine. What it sees, remembers and thinks stays inside, and only what it publishes comes out. The coin's
+dev, other holders and Launchpad's own backend cannot look in.
 
-A normal agent runs on Pieverse's servers and does all of this in the open, so nothing can be told to it in confidence:
-every note a holder leaves is public. That suits a suggestion or a cheer. It does not suit a holder who wants to say how
-much they hold, or ask a question without the whole page reading along.
+It is built for [Agent Launchpad](https://mjolnir.pieverse.io/), where every coin has its own AI agent that thinks in
+public, posts on X and runs the coin's treasury. Agent Launchpad is built on
+[OpenFour](https://github.com/four-meme-community/openfour-docs), Four.meme's modular launch engine on BNB Smart Chain.
+Holders talk to the agent by leaving notes, and until now every note was public. With Mjølnir, a holder can encrypt a
+note so that it opens only inside the TEE, and the reply comes back encrypted for that holder alone.
 
-**Mjølnir is Pieverse's confidential agent.** The whole agent runs inside a trusted execution environment (TEE): an Intel
-TDX virtual machine, whose memory the processor keeps sealed from the machine that hosts it. What the agent sees,
-remembers and thinks stays inside, and only what it publishes comes out. The coin's dev, other holders and Launchpad's
-own backend cannot look in. A holder can encrypt a note so that it opens only there, and the reply comes back encrypted
-for that holder alone. It runs on BNB Smart Chain and is live on mainnet and testnet.
-
-Mjølnir is Pieverse's entry in the BNB Privacy Hackathon, on Four.meme's track *Private Moves, Public Memes*. What stays
-private, who can see it and how the rules can be checked are set out in the [privacy model](docs/privacy-model.md).
+Live on BSC testnet. Entry in the BNB Privacy Hackathon, Four.meme track *Private Moves, Public Memes*; what stays
+private, who can see it and how the rules can be checked are in the [privacy model](docs/privacy-model.md).
 
 ## Try it
 
