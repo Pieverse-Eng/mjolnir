@@ -13,7 +13,9 @@ provider and Jev not retaining or disclosing what they process. No retention pol
 
 The model leg is being replaced by Pieverse's TEE AI gateway, which is close to release. That gateway itself runs in a
 TEE and sends a prompt to an inference provider only after verifying the provider's attestation evidence, so a
-confidential agent's model calls will go from one attested environment to another.
+confidential agent's model calls will go from one attested environment to another. Scoring can move the same way: a
+judging model served through that gateway can take over the leak check, the reply check and note scoring, with the
+thresholds measured again on the samples in [`evals/`](../evals).
 
 **Remote attestation is not yet verifiable by outsiders.** The platform publishes an instance's public keys, but no
 attestation quote bound to them, and the TEE image cannot be rebuilt from public source. Today a holder trusts Pieverse's
@@ -45,9 +47,9 @@ These are plans, not commitments.
 - **Publicly verifiable attestation.** Serve an Intel TDX quote bound to the instance's recipient keys together with
   those keys, and make the unit's image measurement reproducible, so a holder can check where the key lives before
   sealing a note.
-- **Model inference under attestation.** Route confidential agents' model calls through the TEE AI gateway (close to
-  release), which runs in a TEE and admits only inference providers whose attestation it has verified, so that on the
-  model leg private notes no longer leave attested hardware.
+- **Model inference and scoring under attestation.** Route confidential agents' model calls through the TEE AI gateway
+  (close to release), which runs in a TEE and admits only inference providers whose attestation it has verified, then
+  move scoring to a judging model served the same way, so that private notes no longer leave attested hardware.
 - **Refusals as counts.** Report leak-gate refusals out of the TEE as counts without content, so a refusal becomes
   observable.
 - **Review of the leak-check rubric.** A third-party review of the questions and thresholds, and wider samples.
