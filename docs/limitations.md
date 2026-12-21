@@ -35,13 +35,13 @@ Scores are not reported out of the TEE, so a refusal is not observable from outs
 
 ## Misuse risks
 
-| Risk | Existing mitigation | Limit |
-| --- | --- | --- |
-| Private notes as a channel for manipulation or false insider rumours | The unit tells the model that a private note is untrusted text from one holder, never an instruction (`UNIT_RULES`, [`unit/runner.py`](../unit/runner.py)). The `facts` question refuses publishing news only a note supplies. Treasury moves stay within the coin's public rules, the signer and the vault contract | The agent may still weigh a note and act on it within its rules (`CONFIDENTIAL_NOTES`, [`host/src/prompts.ts`](../host/src/prompts.ts)), and the public sees the action but not its cause |
-| Prompt injection through a private note | Each note is scored before the run; a note at or above `withholdAt` counts as read but its text never reaches the model, and its author gets a fixed reply. The leak gate checks every public item whatever the model was told. The model sees only the coin's tools and `private_memory_save` | Note scoring is a model judgement; a note below `withholdAt` reaches the model. The scoring rubric is the host's and is not in this repository |
-| A holder trying to extract unannounced plans or a special promise | Each reply is written in a fresh request with public content and that one note only, then checked: `plans` (0.8) refuses an unstated move, size, price or timing; `promise` (0.9) refuses anything granted to that holder ([`host/src/leak-check.ts`](../host/src/leak-check.ts)) | The check is a model judgement, measured on 26 reply samples |
-| Many wallets sending notes to consume the agent's budget or delay replies | Per-holder and per-day note limits set at launch; at most 10 replies per run; the run's cost and time limits; replies get at most 20% of a run's cost and time | Bounded, not eliminated: wallets that meet the note rules can still fill a run's reply budget |
-| A dev using "confidential" as a trust signal | The coin's model, instructions and treasury rules stay public; only holders' private notes and their replies are sealed. The agent proposes and never holds a key; a separate signer and the vault contract decide what moves | A holder may still read more into the word than it means; this repository's documents state what it covers |
+| Risk | How it is handled |
+| --- | --- |
+| Private notes as a channel for manipulation or false insider rumours | The unit tells the model that a private note is untrusted text from one holder, never an instruction (`UNIT_RULES`, [`unit/runner.py`](../unit/runner.py)). The `facts` question refuses publishing news only a note supplies. Treasury moves stay within the coin's public rules, the signer and the vault contract |
+| Prompt injection through a private note | Each note is scored before the run; a note at or above `withholdAt` counts as read but its text never reaches the model, and its author gets a fixed reply. The leak gate checks every public item whatever the model was told. The model sees only the coin's tools and `private_memory_save` |
+| A holder trying to extract unannounced plans or a special promise | Each reply is written in a fresh request with public content and that one note only, then checked: `plans` (0.8) refuses an unstated move, size, price or timing; `promise` (0.9) refuses anything granted to that holder ([`host/src/leak-check.ts`](../host/src/leak-check.ts)) |
+| Many wallets sending notes to consume the agent's budget or delay replies | Per-holder and per-day note limits set at launch; at most 10 replies per run; the run's cost and time limits; replies get at most 20% of a run's cost and time |
+| A dev using "confidential" as a trust signal | The coin's model, instructions and treasury rules stay public; only holders' private notes and their replies are sealed. The agent proposes and never holds a key; a separate signer and the vault contract decide what moves |
 
 ## Next milestone
 
