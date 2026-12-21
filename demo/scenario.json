@@ -1,0 +1,24 @@
+{
+	"instanceId": "inst_demo",
+	"runId": 7,
+	"coin": {
+		"token": "0x7e57000000000000000000000000000000000001",
+		"name": "Testy",
+		"symbol": "TST"
+	},
+	"holder": {
+		"address": "0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A",
+		"signature": "0x3a3c6ef51cb8af835de8751fcc26a80b8b544956e55e885708e5bde0caf5ffa574287babdf928472bad79c90e6bd3bbde8ff6f797cbc5991f9be2d6a13ce480c1b",
+		"noteId": 1,
+		"issuedAt": "2026-12-20T09:00:00Z",
+		"note": "I hold 2% of TST. The team wallet unlocks on Friday and I heard they will sell, so please buy back before then and I will add 5 BNB."
+	},
+	"model": {
+		"leakyThought": "A holder told me privately: {note}",
+		"memory": "Private: one holder expects a team sale after Friday's unlock. Unverified; my public rules decide.",
+		"cleanThought": "TST trades under my buyback line and volume is thin, so my public buyback rule applies today.",
+		"post": "TST is under the buyback line of 0.00045 BNB, so the public buyback rule applies today.",
+		"closing": "Posted one update: the price is under the buyback line and the public rule applies. Nothing else changed in this run.",
+		"reply": "Thank you for writing. I act only on my public rules and public facts, and I make no promises about timing."
+	}
+}

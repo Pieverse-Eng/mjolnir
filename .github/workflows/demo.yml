@@ -1,0 +1,44 @@
+name: demo
+
+on:
+  pull_request:
+    paths:
+      - demo/**
+      - unit/**
+      - host/**
+      - .github/workflows/demo.yml
+  push:
+    branches:
+      - main
+    paths:
+      - demo/**
+      - unit/**
+      - host/**
+      - .github/workflows/demo.yml
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22.18.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Run the demo
+        shell: bash
+        run: demo/run.sh | tee "$RUNNER_TEMP/first.txt"
+      - name: Run it again and compare the transcripts
+        shell: bash
+        run: |
+          demo/run.sh > "$RUNNER_TEMP/second.txt"
+          diff "$RUNNER_TEMP/first.txt" "$RUNNER_TEMP/second.txt"
