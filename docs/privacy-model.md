@@ -162,11 +162,10 @@ the model sees only the coin's tools and `private_memory_save`.
 
 ## What is not protected
 
-- **Model inference and scoring are outside the TEE.** The model gateway and model provider receive the run's messages,
-  shown private notes and private memory included; Jev receives the notes with their authors' addresses, the private
-  memory and every candidate text. Confidentiality relies on these services not retaining or disclosing what they
-  process. No retention policy is claimed for either. The model leg is being replaced by an attested TEE AI gateway, and
-  scoring can follow it ([limitations.md](limitations.md)).
+- **Model inference and scoring are outside the TEE today.** The model gateway and model provider receive the run's
+  messages, shown private notes and private memory included; Jev receives the notes with their authors' addresses, the
+  private memory and every candidate text. Both move onto Pieverse's TEE AI gateway
+  ([limitations.md](limitations.md)).
 - **Metadata at the host.** The host sees which wallet sent a private note, when, and its size; when a run read it
   (`readNoteIds` in `finish`); whether a reply was sent and its size. A reply's plaintext contains the note and the reply
   without padding, so its size minus the note's suggests the reply's length; the withheld reply is a fixed text, so
