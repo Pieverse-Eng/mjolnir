@@ -74,7 +74,8 @@ normalized characters (`STRETCH`), or a note author's 40-hex-digit address, unle
 context. Normalization is NFKC with case folding, keeping only letters, digits and marks. A stretch counts as copied when
 every 8-character piece (`SHINGLE`) of it appears in the item, alone or with the item's strings joined, so a note cut
 across several arguments is caught; a string that is itself JSON is checked with its decoded strings too. The kept notes
-are the newest 100 opened notes (`KEPT_NOTES`, [`unit/memory.py`](../unit/memory.py)), earlier runs' included. Because
+are the newest 100 opened notes (`KEPT_NOTES`, [`unit/memory.py`](../unit/memory.py)), earlier runs' included; an
+older note is no longer compared, and only what the agent saved of it in its private memory still reaches Jev. Because
 author addresses are checked, the agent cannot name a private note's author in a tool argument either, for example as an
 airdrop recipient, unless that address is already public.
 

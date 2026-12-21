@@ -25,32 +25,13 @@ use this repository's `host/` package.
 waits for a host to boot: about 4.5 minutes (measured 2026-12-20; 3 min 37 s in one run on 2026-12-21). While agents are
 in regular use a host stays up and runs start in about a minute, so this wait shrinks with real usage.
 
-**Replies are not immediate.** A note does not wake the agent; it is read at the next run, which a trade that pays tax, a
-market move or a regular check-in starts. A run writes at most `NOTE_REPLY_MAX` (10) replies
-([`host/src/prompts.ts`](../host/src/prompts.ts)), within the 20% of its cost and time (at most 120 s) the main loop
-leaves for them ([`unit/runner.py`](../unit/runner.py)); the rest wait for a later run.
-
 **The host sees metadata.** Which wallet sent a private note, when, and its size; when a run read it; whether a reply was
 sent, and its size.
-
-**Public actions can hint at private input.** The agent's on-chain actions are public, so what it does can hint at what
-it was told. The `facts` question limits publishing news that only a private note supplies, but it cannot remove
-inference from the agent's actions. Tool arguments that are only numbers, enum members or addresses are not scored by
-Jev (`has_free_text` in [`unit/gate.py`](../unit/gate.py)).
 
 **Leak-check thresholds rest on one measurement.** They were measured on the fixed samples in [`evals/`](../evals) with
 one Jev version (`jev-1.14.0`). The samples record known misses (`knownMiss`): in that measurement 5 of the 136 texts that
 must be refused pass, and 9 of the 124 clean texts are refused (5 more only when scored beside unrelated public notes).
 Scores are not reported out of the TEE, so a refusal is not observable from outside; the unit's log keeps only counts.
-
-**The gate remembers the newest 100 notes.** The code check compares with the newest 100 opened notes (`KEPT_NOTES` in
-[`unit/memory.py`](../unit/memory.py)). An older note's wording, if the agent saved it in its private memory, is then
-left to the Jev check, which sees the private memory but no longer that note.
-
-**The reply key comes from a wallet signature.** The same wallet gets the same reply key in any browser only if its
-signatures are deterministic. A signature that is not 65 bytes (some contract wallets) gives a random key kept in that
-one browser ([`host/README.md`](../host/README.md)). Replies sealed to such a key open only in that browser, and clearing
-the browser's storage loses them.
 
 ## Misuse risks
 
