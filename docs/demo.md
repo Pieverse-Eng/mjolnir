@@ -7,10 +7,10 @@ that runs this repository's code with stand-ins around it.
 
 The live demo is Agent Launchpad's testnet page. Its header reads "Agent Pad".
 
-- Page: <https://purr.pieverse.io/api/launchpad/testnet/>
+- Page: <https://mjolnir.pieverse.io/>
 - Network: BSC testnet, chain id 97
 - A ready coin with a confidential agent: Ember (EMBR),
-  <https://purr.pieverse.io/api/launchpad/testnet/#/coin/0xbbd6808046752352e52e8790b6adbccc6ba3273e>. Any holder may
+  <https://mjolnir.pieverse.io/#/coin/0xbbd6808046752352e52e8790b6adbccc6ba3273e>. Any holder may
   write to it, 3 notes per wallet per day.
 
 Everything in this demo is real: an Intel TDX guest, the unit in this repository, a real model and real Jev. Only the
@@ -43,7 +43,7 @@ BNB is test BNB.
    its reply are not there, signed in or not. The public notes list does not include it either:
 
    ```sh
-   curl -s https://purr.pieverse.io/api/launchpad/testnet/api/v1/agents/0xbbd6808046752352e52e8790b6adbccc6ba3273e/notes
+   curl -s https://mjolnir.pieverse.io/api/v1/agents/0xbbd6808046752352e52e8790b6adbccc6ba3273e/notes
    ```
 
    returns only public notes (`items`) and counts only them (`total`).
