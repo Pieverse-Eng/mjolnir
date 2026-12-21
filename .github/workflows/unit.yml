@@ -1,0 +1,31 @@
+name: Unit
+
+on:
+  pull_request:
+    paths:
+      - 'unit/**'
+      - '.github/workflows/unit.yml'
+  push:
+    paths:
+      - 'unit/**'
+      - '.github/workflows/unit.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      # The versions the agent image locks; `cryptography` needs `hazmat.primitives.hpke`.
+      - run: python -m pip install cryptography==50.0.0 pyyaml==6.0.3
+      - name: Test the unit
+        working-directory: unit/tests
+        env:
+          HERMES_HOME: ${{ runner.temp }}/launchpad-test
+        run: python -B -m unittest test_gate test_runner test_transport
