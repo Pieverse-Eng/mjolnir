@@ -1,0 +1,50 @@
+{
+	"name": "@pieverse/mjolnir-host",
+	"version": "0.1.0",
+	"private": true,
+	"description": "What a host application shares with Mjølnir's in-TEE unit and the holder's browser",
+	"license": "Apache-2.0",
+	"type": "module",
+	"engines": {
+		"node": ">=22.18.0"
+	},
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./tee-agent-crypto": {
+			"types": "./dist/tee-agent-crypto.d.ts",
+			"default": "./dist/tee-agent-crypto.js"
+		},
+		"./note-reply-crypto": {
+			"types": "./dist/note-reply-crypto.d.ts",
+			"default": "./dist/note-reply-crypto.js"
+		},
+		"./testing": {
+			"types": "./dist/testing.d.ts",
+			"default": "./dist/testing.js"
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"prepare": "tsc -p tsconfig.build.json",
+		"build": "tsc -p tsconfig.build.json",
+		"typecheck": "tsc --noEmit",
+		"test": "vitest run --maxWorkers=1",
+		"lint": "oxlint src test scripts --type-aware --quiet",
+		"format": "oxfmt src test scripts",
+		"check": "oxlint src test scripts --type-aware --quiet && oxfmt --check src test scripts"
+	},
+	"devDependencies": {
+		"@types/node": "^26.0.0",
+		"oxfmt": "0.56.0",
+		"oxlint": "1.82.0",
+		"oxlint-tsgolint": "7.0.2004",
+		"typescript": "^5.7.3",
+		"viem": "2.46.0",
+		"vitest": "^4.1.10"
+	}
+}

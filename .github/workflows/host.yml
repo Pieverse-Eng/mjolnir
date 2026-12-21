@@ -1,0 +1,50 @@
+name: host
+
+on:
+  pull_request:
+    paths:
+      - host/**
+      - evals/**
+      - .github/workflows/host.yml
+  push:
+    paths:
+      - host/**
+      - evals/**
+      - .github/workflows/host.yml
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+      - name: Install the package
+        working-directory: host
+        run: bun install --frozen-lockfile
+      - name: Lint and format
+        working-directory: host
+        run: bun run check
+      - name: Typecheck
+        working-directory: host
+        run: bun run typecheck
+      - name: Test
+        working-directory: host
+        run: bun run test
+      - name: Build
+        working-directory: host
+        run: bun run build
+      - name: Install the evals
+        working-directory: evals
+        run: bun install --frozen-lockfile
+      - name: Typecheck the evals
+        working-directory: evals
+        run: bun run check
