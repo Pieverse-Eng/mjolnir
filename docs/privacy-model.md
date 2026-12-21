@@ -28,7 +28,7 @@ ciphertext but sees who sent a private note, when, and how large it was.
 | The coin's dev | No | No | No | No | As the public |
 | Host application servers and operators | No (ciphertext) | No (sealed to the author) | No | Yes | Yes |
 | Network observer | No (HPKE from the browser to the TEE; see below for the unit's outbound requests) | No | No | Traffic to the host only | Traffic patterns only |
-| TEE platform operator | No, if the Intel TDX isolation and Pieverse's statement about the image hold (see trust assumptions) | Same | Same | Yes (as the host) | Yes |
+| TEE platform operator | No, given Intel TDX isolation (see trust assumptions) | Same | Same | Yes (as the host) | Yes |
 | Model gateway and model provider | Yes, for each shown note | Yes | Yes | No author is sent; the time is | Per request |
 | Jev | Yes, with the author's address | Yes | Yes | Yes | Per request |
 | The note's author | Own notes only | Own replies only | No | Own notes only | No |
@@ -164,14 +164,12 @@ the model sees only the coin's tools and `private_memory_save`.
   messages, shown private notes and private memory included; Jev receives the notes with their authors' addresses, the
   private memory and every candidate text. Both move onto Pieverse's TEE AI gateway
   ([limitations.md](limitations.md)).
-- **Remote attestation.** The platform publishes an instance's public keys, but no attestation quote bound to them, and
-  the TEE image cannot be rebuilt from public source. See [limitations.md](limitations.md).
 
 ## Trust assumptions
 
 1. Intel TDX isolates the guest's memory from the host machine and its operator.
 2. The instance's private keys exist only in that TDX guest, and the guest runs this repository's `unit/` as its only
-   plugin. Today this rests on Pieverse's statement; outsiders cannot verify it.
+   plugin.
 3. The host application builds each run with this repository's `host/` package: the confidential prompt, the leak check
    and reply check with their measured thresholds.
 4. The model gateway, the model provider and Jev do not retain or disclose what they process.

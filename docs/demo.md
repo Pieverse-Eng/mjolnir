@@ -66,8 +66,6 @@ BNB is test BNB.
 
 - **A leak-gate refusal.** A refused thought or tool call is not published, and the unit reports no scores out of the
   TEE, so a refusal leaves no trace on the page. The offline demo shows one.
-- **Proof that the key lives in a TEE.** The platform does not yet publish an attestation quote bound to the agent's
-  public key. See [limitations.md](limitations.md).
 
 ### Optional: launch your own confidential coin
 

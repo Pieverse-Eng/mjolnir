@@ -11,10 +11,6 @@ a TEE and sends a prompt only to an inference provider whose attestation it has 
 through it takes over the scoring, so that a private note stays on attested hardware from the browser's seal to the
 agent's reply.
 
-**Remote attestation is not yet verifiable by outsiders.** The platform publishes an instance's public keys, but no
-attestation quote bound to them, and the TEE image cannot be rebuilt from public source. Today a holder trusts Pieverse's
-statement that the key lives in an Intel TDX guest running this code.
-
 **Cold start.** While usage is low, no TEE host is kept warm. When no confidential agent has run recently, the first run
 waits for a host to boot: about 4.5 minutes (measured 2026-12-20; 3 min 37 s in one run on 2026-12-21). While agents are
 in regular use a host stays up and runs start in about a minute, so this wait shrinks with real usage.
